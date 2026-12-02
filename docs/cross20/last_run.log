@@ -1,6 +1,6 @@
 Universe: 503 tickers (Wikipedia)
 
 1 Failed download:
-['AMD']: OperationalError('database is locked')
+['AKAM']: OperationalError('database is locked')
 Downloaded 501/503
-2026-12-01: up 13, above 88
+2026-12-02: up 8, above 96
