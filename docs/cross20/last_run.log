@@ -1,3 +1,6 @@
 Universe: 503 tickers (Wikipedia)
-Downloaded 500/503
-Latest bar 2026-12-03 != today 2026-12-04 (holiday / no session). Skipping.
+
+1 Failed download:
+['AME']: OperationalError('database is locked')
+Downloaded 499/503
+2026-12-04: up 5, above 114
