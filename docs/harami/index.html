@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סורק הרמי יומי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--line:#2a3340;--txt:#e6edf3;--mut:#8b98a8;
+--grn:#3fb950;--red:#f85149;--amb:#d29922;--blu:#58a6ff;--pur:#bc8cff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Heebo,system-ui,sans-serif;font-size:15px}
+.num{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate}
+header{padding:22px 16px 10px;max-width:1200px;margin:auto}
+h1{margin:0;font-size:24px}
+.sub{color:var(--mut);margin-top:6px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:24px;margin-top:4px}
+.kpi span{color:var(--mut);font-size:12px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .in{max-width:1200px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 16px}
+nav button{background:none;border:0;color:var(--mut);padding:12px 14px;font:inherit;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+nav button.on{color:var(--txt);border-color:var(--blu)}
+nav .ct{background:var(--panel2);border-radius:9px;padding:1px 7px;font-size:12px;margin-inline-start:5px}
+main{max-width:1200px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sym{font-size:20px;font-weight:700}
+.nm{color:var(--mut);font-size:12px}
+.badge{font-size:12px;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.b-breakout{background:#3fb95026;color:var(--grn)}.b-above{background:#58a6ff26;color:var(--blu)}
+.b-near{background:#d2992226;color:var(--amb)}.b-forming{background:#8b98a826;color:var(--mut)}
+svg{width:100%;height:150px;display:block;margin:10px 0 6px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;font-size:12px}
+.st div>span{color:var(--mut);display:block}
+.st div b{font-weight:600}
+.tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--mut)}
+.tag.ok{color:var(--grn);border-color:#3fb95055}.tag.no{color:var(--red);border-color:#f8514955}
+.empty{color:var(--mut);padding:40px;text-align:center;background:var(--panel);border-radius:12px}
+.pos{color:var(--grn)}.neg{color:var(--red)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--mut);font-weight:500}
+.prose{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;line-height:1.7}
+.prose h3{margin-top:0}
+.conf{font-size:11px;padding:1px 6px;border-radius:5px;margin-inline-start:6px}
+.c-f{background:#3fb95022;color:var(--grn)}.c-e{background:#d2992222;color:var(--amb)}
+.filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filters input,.filters select{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 10px;font:inherit}
+a{color:var(--blu)}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+<style>
+.b-bull{background:#3fb95026;color:var(--grn)}.b-bear{background:#f8514926;color:var(--red)}
+.b-bull_conf{background:#3fb950;color:#0d1117}.b-bear_conf{background:#f85149;color:#0d1117}
+.alert{background:var(--panel2);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:13px}
+.warn{background:#d2992222;color:var(--amb);padding:8px 12px;border-radius:8px;margin-top:8px;font-size:13px}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--mut);flex-wrap:wrap}.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-inline-end:4px}
+.xnav{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🕯️ הרמי יומי: בוליש / בריש — S&amp;P 500 · נאסד"ק 100</h1>
+  <div class="sub" id="sub"></div>
+  <div class="xnav"><a href="../trend/">📈 חציית EMA30/50</a><a href="../cross20/">✂️ EMA20/SMA20 + RSI10</a><a href="../channel/">📐 תעלות מחיר</a><a href="../trendline/">📏 שבירת קווי מגמה</a><a href="../presweep/">🧲 Pre-Sweep לונג</a><a href="../monthly/">📅 חודשי EMA5/8</a><a href="../harami/">🕯️ הרמי יומי</a></div>
+    <div class="kpis" id="kpis"></div>
+</header>
+<nav><div class="in" id="tabs"></div></nav>
+<main id="main"></main>
+<script>
+const D = {"asof": "2026-12-03", "generated": "2026-12-04 11:45 UTC", "intraday": false, "scanned": 512, "universe": 518, "stale": 3, "source": "S&P 500: Wikipedia · Nasdaq-100: Nasdaq.com", "params": {"mother_atr": 1.0, "trend_ema": 20, "trend_bars": 5, "doji": 0.1, "rsi_lo": 35, "rsi_hi": 65}, "results": [{"sym": "SWKS", "name": "Skyworks Solutions", "kind": "bull", "idx": ["S&P 500"], "sector": "טכנולוגיה", "close": 81.94, "chg": 6.0, "m_body_atr": 1.22, "ratio": 76.0, "cross": false, "m_high": 83.8, "m_low": 74.56, "trigger": 83.8, "stop": 74.56, "to_trig": 2.27, "to_stop": -9.01, "atr": 5.05, "atr_pct": 6.17, "rsi14": 49.0, "rsi_ext": false, "pctb": 43.7, "drop5": -4.51, "vol_ratio": 0.84, "rsi35_ema10": 51.3, "ema20": 82.56, "ema30": 82.62, "ema50": 81.78, "ema200": 74.43, "sma20": 82.97, "sma150": 74.7, "above50": false, "above200": true, "chart": {"o": [86.21, 83.92, 84.9, 85.43, 81.14, 81.44, 79.35, 75.76, 73.76, 75.5, 75.81, 79.03, 82.29, 79.71, 81.82, 80.45, 81.95, 83.43, 83.75, 85.48, 88.0, 87.73, 88.37, 85.86, 73.28, 80.56, 83.03, 82.59, 82.09, 85.0, 86.93, 90.0, 88.68, 87.43, 86.29, 83.07, 78.55, 78.29, 74.98, 79.02, 84.0, 87.86, 85.98, 83.37, 77.3], "h": [86.62, 86.54, 84.9, 85.74, 85.85, 81.61, 79.58, 77.86, 77.25, 77.12, 79.17, 81.75, 82.35, 82.83, 82.91, 82.52, 84.17, 84.76, 85.82, 87.51, 89.57, 89.0, 90.5, 87.86, 84.59, 85.43, 83.71, 84.14, 83.06, 88.05, 93.24, 90.66, 89.31, 87.88, 86.65, 84.12, 79.07, 78.88, 83.64, 82.76, 88.17, 88.65, 87.3, 83.8, 82.41], "l": [82.74, 82.08, 80.87, 80.03, 80.9, 78.43, 73.93, 74.56, 73.76, 75.36, 75.64, 78.37, 79.7, 79.33, 81.02, 79.97, 81.46, 82.56, 83.52, 85.43, 85.66, 85.44, 84.58, 84.09, 72.89, 79.71, 80.32, 81.4, 80.51, 83.16, 86.25, 87.17, 86.29, 85.32, 82.26, 78.41, 73.4, 76.09, 74.98, 78.46, 83.36, 85.07, 84.2, 74.56, 76.32], "c": [83.16, 85.03, 83.91, 82.79, 83.43, 80.75, 76.35, 74.7, 76.56, 76.89, 79.1, 79.7, 80.23, 81.3, 82.22, 82.39, 83.43, 83.34, 85.48, 87.23, 89.43, 87.58, 85.17, 85.4, 82.92, 81.21, 82.19, 82.83, 82.71, 87.64, 90.03, 89.94, 86.5, 85.93, 82.43, 78.66, 73.91, 77.12, 80.95, 82.01, 86.66, 85.12, 84.35, 77.3, 81.94], "e20": [83.8, 83.92, 83.92, 83.81, 83.77, 83.49, 82.81, 82.03, 81.51, 81.07, 80.88, 80.77, 80.72, 80.78, 80.91, 81.05, 81.28, 81.48, 81.86, 82.37, 83.04, 83.47, 83.64, 83.8, 83.72, 83.48, 83.36, 83.31, 83.25, 83.67, 84.27, 84.81, 84.97, 85.07, 84.81, 84.23, 83.25, 82.66, 82.5, 82.45, 82.85, 83.07, 83.19, 82.63, 82.56], "m": 43}}, {"sym": "TMO", "name": "Thermo Fisher Scientific", "kind": "bear", "idx": ["S&P 500"], "sector": "בריאות", "close": 694.51, "chg": -1.14, "m_body_atr": 1.31, "ratio": 8.0, "cross": false, "m_high": 706.6, "m_low": 676.0, "trigger": 676.0, "stop": 706.6, "to_trig": -2.67, "to_stop": 1.74, "atr": 19.44, "atr_pct": 2.8, "rsi14": 52.0, "rsi_ext": false, "pctb": 51.7, "drop5": 0.99, "vol_ratio": 0.99, "rsi35_ema10": 54.7, "ema20": 690.41, "ema30": 687.83, "ema50": 676.9, "ema200": 603.59, "sma20": 693.61, "sma150": 587.84, "above50": true, "above200": true, "chart": {"o": [672.39, 654.15, 648.04, 683.35, 662.4, 657.53, 650.0, 657.23, 662.84, 664.01, 686.13, 692.26, 691.31, 680.17, 665.0, 691.7, 672.69, 675.86, 680.96, 691.83, 703.58, 710.69, 699.86, 677.92, 708.0, 706.92, 669.2, 699.25, 721.47, 719.69, 709.32, 701.42, 699.08, 690.01, 680.78, 698.23, 689.72, 689.71, 688.25, 678.76, 687.99, 687.51, 690.56, 676.0, 696.67], "h": [673.12, 659.47, 676.76, 694.33, 671.67, 658.56, 661.94, 662.54, 666.38, 681.5, 704.0, 699.2, 692.99, 693.37, 705.79, 703.2, 677.28, 685.48, 700.99, 710.84, 711.85, 711.79, 699.86, 700.2, 712.17, 708.93, 697.78, 723.08, 721.47, 727.56, 711.86, 702.03, 701.51, 695.03, 694.12, 703.99, 692.0, 695.64, 710.0, 692.09, 688.84, 692.31, 696.91, 706.6, 704.07], "l": [651.77, 648.29, 648.04, 654.51, 651.12, 635.32, 644.16, 652.5, 655.73, 659.0, 671.47, 683.63, 673.47, 679.32, 661.3, 674.1, 662.5, 674.37, 676.0, 691.03, 699.9, 691.74, 679.4, 671.99, 691.96, 676.13, 661.6, 692.39, 710.74, 716.47, 696.01, 689.71, 687.92, 683.62, 680.29, 686.23, 667.94, 681.0, 688.25, 669.91, 674.44, 682.34, 676.44, 676.0, 694.0], "c": [652.51, 654.8, 676.76, 656.58, 662.06, 651.98, 658.02, 662.24, 663.04, 673.2, 696.49, 690.0, 679.38, 687.37, 694.02, 676.54, 673.82, 684.89, 693.02, 704.15, 709.18, 697.0, 682.65, 698.34, 706.16, 676.94, 694.76, 721.63, 718.2, 717.71, 699.44, 700.22, 691.33, 686.79, 692.74, 688.75, 669.54, 688.08, 695.62, 685.52, 683.04, 687.9, 676.96, 702.5, 694.51], "e20": [650.0, 650.46, 652.96, 653.31, 654.14, 653.94, 654.32, 655.08, 655.84, 657.49, 661.2, 663.95, 665.42, 667.51, 670.03, 670.65, 670.95, 672.28, 674.26, 677.1, 680.16, 681.76, 681.85, 683.42, 685.58, 684.76, 685.71, 689.13, 691.9, 694.36, 694.84, 695.36, 694.97, 694.19, 694.05, 693.55, 691.26, 690.96, 691.4, 690.84, 690.1, 689.89, 688.66, 689.98, 690.41], "m": 43}}, {"sym": "CRL", "name": "Charles River Laboratories", "kind": "bear", "idx": ["S&P 500"], "sector": "בריאות", "close": 359.54, "chg": -0.83, "m_body_atr": 1.02, "ratio": 3.0, "cross": true, "m_high": 367.32, "m_low": 346.08, "trigger": 346.08, "stop": 367.32, "to_trig": -3.74, "to_stop": 2.16, "atr": 15.84, "atr_pct": 4.41, "rsi14": 60.2, "rsi_ext": false, "pctb": 93.5, "drop5": 7.86, "vol_ratio": 0.74, "rsi35_ema10": 56.9, "ema20": 340.64, "ema30": 336.17, "ema50": 325.48, "ema200": 261.47, "sma20": 338.59, "sma150": 260.65, "above50": true, "above200": true, "chart": {"o": [291.86, 287.91, 292.05, 319.8, 303.38, 297.01, 294.6, 301.8, 301.0, 297.53, 301.81, 306.09, 303.33, 308.84, 313.83, 341.43, 337.78, 347.59, 351.95, 360.01, 375.0, 372.99, 368.42, 339.88, 349.9, 330.14, 318.73, 343.44, 350.44, 347.38, 335.66, 342.18, 334.13, 333.26, 332.15, 337.2, 324.98, 332.8, 332.46, 327.09, 340.82, 343.56, 348.55, 346.09, 360.03], "h": [297.0, 290.61, 312.26, 333.3, 305.18, 298.27, 305.21, 303.1, 302.77, 310.53, 309.48, 308.83, 305.99, 317.59, 348.95, 351.21, 347.2, 357.77, 359.89, 378.23, 379.63, 374.56, 369.61, 356.35, 354.99, 330.75, 339.97, 358.77, 352.5, 356.0, 342.83, 342.58, 338.2, 341.39, 338.53, 343.57, 327.23, 341.38, 345.79, 336.19, 344.43, 353.0, 357.34, 367.32, 368.82], "l": [284.61, 285.75, 292.02, 300.01, 294.28, 288.43, 294.6, 299.27, 295.15, 296.0, 295.4, 296.35, 297.56, 304.0, 313.83, 337.78, 332.17, 345.89, 351.95, 360.01, 368.63, 351.98, 337.37, 338.55, 325.35, 311.68, 316.61, 342.0, 342.39, 342.25, 326.29, 333.04, 328.68, 331.26, 330.41, 326.53, 310.52, 325.9, 332.33, 322.28, 331.5, 341.26, 341.93, 346.08, 356.21], "c": [286.83, 290.19, 310.77, 304.96, 300.3, 298.0, 301.79, 301.86, 299.02, 302.0, 306.24, 300.15, 300.02, 315.45, 344.87, 339.66, 345.37, 357.27, 358.84, 373.98, 376.1, 359.41, 338.54, 351.87, 326.29, 313.02, 337.52, 353.34, 345.8, 342.69, 340.81, 337.97, 335.52, 332.16, 333.25, 327.93, 314.32, 338.26, 336.13, 332.08, 337.39, 346.64, 344.8, 362.55, 359.54], "e20": [285.58, 286.02, 288.38, 289.96, 290.94, 291.62, 292.58, 293.47, 294.0, 294.76, 295.85, 296.26, 296.62, 298.41, 302.84, 306.34, 310.06, 314.56, 318.77, 324.03, 328.99, 331.89, 332.52, 334.36, 333.6, 331.64, 332.2, 334.21, 335.31, 336.02, 336.47, 336.62, 336.51, 336.1, 335.83, 335.07, 333.1, 333.59, 333.83, 333.66, 334.02, 335.22, 336.13, 338.65, 340.64], "m": 43}}], "history": [{"date": "2026-12-03", "bull": ["SWKS"], "bear": ["TMO", "CRL"], "bull_conf": [], "bear_conf": []}]};
+const KIND={bull:"בוליש הרמי ▲",bear:"בריש הרמי ▼",bull_conf:"בוליש · אושר היום",bear_conf:"בריש · אושר היום"};
+const TABS=[["bull","▲ בוליש הרמי היום"],["bear","▼ בריש הרמי היום"],["bull_conf","✅ בוליש · אושר"],["bear_conf","❌ בריש · אושר"],["all","טבלה מלאה"],["hist","היסטוריה"],["method","מתודולוגיה"]];
+let tab="bull",q="",sec="";
+const f=(x,d=2)=>x==null?"—":Number(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=x=>x==null?"—":`<span class="num ${x>=0?'pos':'neg'}">${x>=0?'+':''}${f(x)}%</span>`;
+function chart(r){
+  const k=r.chart,n=k.c.length,W=340,H=170,pad=6,bw=(W-2*pad)/n*0.62;
+  const all=[...k.h,...k.l,...k.e20],lo=Math.min(...all),hi=Math.max(...all),rg=(hi-lo)||1;
+  const X=i=>pad+(W-2*pad)*(i+0.5)/n,Y=v=>H-pad-(H-2*pad)*(v-lo)/rg;
+  const path=a=>a.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  const candles=k.c.map((c,i)=>{const up=c>=k.o[i],col=up?"#3fb950":"#f85149",y1=Y(Math.max(c,k.o[i])),y2=Y(Math.min(c,k.o[i]));
+    const hl=(i===k.m||i===k.m+1)?`<rect x="${X(i)-bw}" y="${Y(k.h[i])-3}" width="${bw*2}" height="${Y(k.l[i])-Y(k.h[i])+6}" fill="#d2992222" rx="2"/>`:"";
+    return `${hl}<line x1="${X(i)}" x2="${X(i)}" y1="${Y(k.h[i])}" y2="${Y(k.l[i])}" stroke="${col}" stroke-width="1"/><rect x="${X(i)-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1,y2-y1)}" fill="${col}"/>`;}).join("");
+  const lv=(v,col)=>`<line x1="${X(k.m)-bw}" x2="${X(n-1)+bw/2}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="1" stroke-dasharray="4 3"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px">${candles}<path d="${path(k.e20)}" fill="none" stroke="#58a6ff" stroke-width="1.4"/>${lv(r.trigger,"#3fb950")}${lv(r.stop,"#f85149")}</svg>
+   <div class="legend"><span><i style="background:#58a6ff"></i>EMA20</span><span><i style="background:#3fb950"></i>טריגר</span><span><i style="background:#f85149"></i>סטופ</span><span>מסומן: נר אם + נר הרמי · 45 ימים</span></div>`;
+}
+function card(r){
+  const bull=r.kind.startsWith("bull"),conf=r.kind.endsWith("conf");
+  return `<div class="card"><div class="top"><div><div class="sym">${r.sym}</div><div class="nm">${r.name} · ${r.sector}</div><div style="margin-top:3px">${r.idx.map(x=>`<span class="tag" style="margin-inline-end:4px">${x}</span>`).join("")}</div></div>
+   <div style="text-align:left"><span class="badge b-${r.kind}">${KIND[r.kind]}</span><div class="num" style="margin-top:6px">$${f(r.close)} ${sg(r.chg)}</div></div></div>
+   <div class="alert">🔔 ${conf?(bull?"נסגר מעל שיא נר האם":"נסגר מתחת לשפל נר האם"):(bull?"אישור: סגירה מעל":"אישור: סגירה מתחת")} <b class="num">$${f(r.trigger)}</b> ${conf?"":`(${sg(r.to_trig)})`} · סטופ טכני ${bull?"מתחת":"מעל"} <b class="num">$${f(r.stop)}</b> (${sg(r.to_stop)})</div>
+   <div class="tags" style="margin:8px 0 0">${r.cross?`<span class="tag ok">הרמי קרוס (דוג'י)</span>`:""}${r.rsi_ext?`<span class="tag ok">RSI באזור קיצון</span>`:""}<span class="tag">נר האם ${f(r.m_body_atr)} ATR</span><span class="tag">נר ההרמי ${f(r.ratio,0)}% מהאם</span></div>
+   ${chart(r)}
+   <div class="st" style="margin-top:8px">
+    <div><span>RSI(14)</span><b class="num">${f(r.rsi14,1)}</b></div>
+    <div><span>בולינגר %B</span><b class="num">${f(r.pctb,0)}%</b></div>
+    <div><span>שינוי 5 ימים לפני האם</span><b>${sg(r.drop5)}</b></div>
+    <div><span>ATR(14)</span><b class="num">$${f(r.atr)} · ${f(r.atr_pct)}%</b></div>
+    <div><span>ווליום / ממוצע 50</span><b class="num">${f(r.vol_ratio)}x</b></div>
+    <div><span>RSI(35)/EMA(10)</span><b class="num">${f(r.rsi35_ema10,1)}</b></div>
+    <div><span>EMA20 / EMA30</span><b class="num">${f(r.ema20)} / ${f(r.ema30)}</b></div>
+    <div><span>EMA50 / EMA200</span><b class="num">${f(r.ema50)} / ${f(r.ema200)}</b></div>
+    <div><span>SMA20 / SMA150</span><b class="num">${f(r.sma20)} / ${f(r.sma150)}</b></div>
+   </div>
+   <div class="tags"><span class="tag ${r.above50?'ok':'no'}">${r.above50?'מעל':'מתחת'} SMA50</span>
+    <span class="tag ${r.above200?'ok':'no'}">${r.above200?'מעל':'מתחת'} SMA200</span>
+    <a class="tag" href="https://finviz.com/quote.ashx?t=${r.sym}" target="_blank" rel="noopener">Finviz ↗</a>
+    <a class="tag" href="https://www.tradingview.com/chart/?symbol=${r.sym}&interval=D" target="_blank" rel="noopener">TradingView ↗</a></div></div>`;
+}
+function filtered(){return D.results.filter(r=>(!q||r.sym.includes(q.toUpperCase())||r.name.toUpperCase().includes(q.toUpperCase()))&&(!sec||r.sector===sec));}
+function filtersBar(){const secs=[...new Set(D.results.map(r=>r.sector))].sort();
+  return `<div class="filters"><input id="q" placeholder="חיפוש סימול / שם" value="${q}"><select id="sec"><option value="">כל הסקטורים</option>${secs.map(s=>`<option ${s===sec?'selected':''}>${s}</option>`).join("")}</select></div>`;}
+function render(){
+  const m=document.getElementById("main");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  if(tab==="method"){m.innerHTML=method();return;}
+  if(tab==="hist"){m.innerHTML=hist();return;}
+  const rows=filtered();
+  if(tab==="all"){
+    m.innerHTML=filtersBar()+`<div style="overflow-x:auto"><table><tr><th>סימול</th><th>מצב</th><th>סגירה</th><th>שינוי</th><th>טריגר</th><th>סטופ</th><th>נר אם (ATR)</th><th>הרמי/אם</th><th>RSI14</th><th>%B</th><th>ווליום</th><th>מדדים</th><th>סקטור</th></tr>`+
+    rows.map(r=>`<tr><td><b>${r.sym}</b></td><td><span class="badge b-${r.kind}">${KIND[r.kind]}</span></td><td class="num">${f(r.close)}</td><td>${sg(r.chg)}</td><td class="num">${f(r.trigger)}</td><td class="num">${f(r.stop)}</td><td class="num">${f(r.m_body_atr)}</td><td class="num">${f(r.ratio,0)}%</td><td class="num">${f(r.rsi14,0)}</td><td class="num">${f(r.pctb,0)}</td><td class="num">${f(r.vol_ratio)}x</td><td>${r.idx.join(", ")}</td><td>${r.sector}</td></tr>`).join("")+`</table></div>`;
+  } else {
+    const rs=rows.filter(r=>r.kind===tab);
+    m.innerHTML=filtersBar()+(rs.length?`<div class="grid">${rs.map(card).join("")}</div>`:`<div class="empty">אין מניות במצב הזה.</div>`);
+  }
+  const qi=document.getElementById("q");if(qi){qi.oninput=e=>{q=e.target.value;render();const n=document.getElementById("q");n.focus();n.setSelectionRange(q.length,q.length);};}
+  const si=document.getElementById("sec");if(si){si.onchange=e=>{sec=e.target.value;render();};}
+}
+function hist(){
+  const cell=(a,cl)=>a?`<span class="num ${cl}">${a.length}</span> · ${a.join(", ")||"—"}`:"—";
+  return `<table><tr><th>תאריך</th><th>בוליש</th><th>בריש</th><th>בוליש אושר</th><th>בריש אושר</th></tr>`+
+   D.history.map(h=>`<tr><td class="num">${h.date}</td><td>${cell(h.bull,"pos")}</td><td>${cell(h.bear,"neg")}</td><td>${cell(h.bull_conf,"pos")}</td><td>${cell(h.bear_conf,"neg")}</td></tr>`).join("")+`</table>`;
+}
+function method(){
+  const p=D.params;
+  return `<div class="prose"><h3>מה הסורק בודק</h3>
+  <p>בכל יום מסחר בשעה 23:10 שעון ישראל נסרקות כל המניות של S&P 500 ונאסד"ק 100, על נרות יומיים.</p>
+  <ul><li><b>בוליש הרמי:</b> נר האם (אתמול) אדום, והגוף שלו לפחות ${p.mother_atr} ATR(14). נר ההרמי (היום) ירוק, והגוף שלו נמצא כולו בתוך הגוף של נר האם.</li>
+  <li><b>בריש הרמי:</b> ההפך. נר אם ירוק וגדול, ונר הרמי אדום בתוך הגוף שלו.</li>
+  <li><b>הקשר (תנאי חובה):</b> בוליש רק אחרי ירידה: סגירת נר האם מתחת ל‑EMA${p.trend_ema} ומתחת לסגירה של ${p.trend_bars} ימים לפני כן. בריש רק אחרי עלייה, במראה.</li>
+  <li><b>רמות:</b> טריגר = השיא של נר האם (בוליש) או השפל שלו (בריש). סגירה מעבר לטריגר היא האישור הקלאסי לתבנית. סטופ טכני = הקצה השני של נר האם.</li>
+  <li><b>אושר היום:</b> ההרמי נוצרה אתמול, והסגירה של היום כבר עברה את הטריגר.</li>
+  <li><b>לעיון בלבד, לא מסננים:</b> RSI(14) באזור קיצון (מתחת ל‑${p.rsi_lo} בבוליש, מעל ${p.rsi_hi} בבריש), בולינגר %B, הרמי קרוס (נר ההרמי הוא דוג'י, גוף עד ${p.doji*100}% מהטווח שלו), ווליום.</li>
+  <li><b>מיון:</b> קודם מניות עם RSI בקיצון, אחר כך לפי גודל נר האם.</li></ul>
+  <h3>רמת ודאות ומקורות</h3>
+  <p>נרות, ממוצעים, ATR ו‑RSI <span class="conf c-f">עובדה</span>, מ‑Yahoo Finance, מתואמים לפיצולים בלבד כמו ב‑TradingView וב‑Finviz. מחיר הפתיחה של Yahoo יכול להיות שונה בסנטים מזה של הפלטפורמה שלך, ובמקרה גבולי זה יכול לשנות אם הגוף "בתוך" נר האם.</p>
+  <p>הרמי היא תבנית של היסוס ולא של היפוך מוכח <span class="conf c-e">הסקה</span>. לכן כדאי לחכות לאישור בטריגר.</p>
+  <p class="sub">מקור הרשימות: ${D.source} · נסרקו ${D.scanned} מתוך ${D.universe}${D.stale?` · ${D.stale} ללא נר של היום`:""} · נוצר ${D.generated}</p></div>`;
+}
+(function init(){
+  const c=k=>D.results.filter(r=>r.kind===k).length;
+  document.getElementById("sub").innerHTML=(D.intraday?`<div style="background:#d2992226;color:#d29922;padding:8px 12px;border-radius:8px;margin-bottom:6px">⚠️ הרצת בדיקה במהלך יום המסחר. הנתונים חלקיים ויוחלפו בסריקה של 23:10.</div>`:"")+`נתוני סגירה ל‑<span class="num">${D.asof}</span> · נסרקו <span class="num">${D.scanned}</span> מניות · עודכן ${D.generated}`;
+  document.getElementById("kpis").innerHTML=[["בוליש הרמי היום",c("bull")],["בריש הרמי היום",c("bear")],["בוליש · אושר",c("bull_conf")],["בריש · אושר",c("bear_conf")]].map(([a,b])=>`<div class="kpi"><span>${a}</span><b class="num">${b}</b></div>`).join("");
+  const cnt={bull:c("bull"),bear:c("bear"),bull_conf:c("bull_conf"),bear_conf:c("bear_conf"),all:D.results.length};
+  document.getElementById("tabs").innerHTML=TABS.map(([k,v])=>`<button data-t="${k}">${v}${cnt[k]!=null?`<span class="ct num">${cnt[k]}</span>`:""}</button>`).join("");
+  document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render();});
+  if(!cnt.bull)tab=["bear","bull_conf","bear_conf"].find(k=>cnt[k])||"bull";
+  render();
+})();
+</script>
+</body>
+</html>
