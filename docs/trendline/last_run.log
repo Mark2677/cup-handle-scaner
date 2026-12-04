@@ -5,6 +5,6 @@ Dow 30: using bundled list
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: Nasdaq.com · Dow 30: fallback)
 
 1 Failed download:
-['AEE']: OperationalError('database is locked')
-Downloaded 515/518
-2026-12-03: lines {'res': 244, 'sup': 289}; break_up 13, break_down 18, near_up 22, near_down 11
+['BDX']: OperationalError('database is locked')
+Downloaded 514/518
+Latest bar 2026-12-03 != today 2026-12-04 (holiday / no session). Skipping.
