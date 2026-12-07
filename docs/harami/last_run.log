@@ -1,5 +1,8 @@
 Universe: 503 tickers (Wikipedia)
 Nasdaq-100: 101 tickers (Nasdaq.com)
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: Nasdaq.com)
-Downloaded 515/518
-2026-12-04: bull 1, bear 3, bull_conf 0, bear_conf 0
+
+1 Failed download:
+['AMT']: OperationalError('database is locked')
+Downloaded 516/518
+2026-12-07: bull 2, bear 1, bull_conf 0, bear_conf 2
