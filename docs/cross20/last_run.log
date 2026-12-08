@@ -1,6 +1,6 @@
 Universe: 503 tickers (Wikipedia)
 
 1 Failed download:
-['BKR']: OperationalError('database is locked')
+['CCL']: OperationalError('database is locked')
 Downloaded 501/503
-Latest bar 2026-12-07 != today 2026-12-08 (holiday / no session). Skipping.
+2026-12-08: up 11, above 137
