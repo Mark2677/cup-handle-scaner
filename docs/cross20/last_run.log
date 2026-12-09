@@ -1,3 +1,6 @@
 Universe: 503 tickers (Wikipedia)
-Downloaded 502/503
-Latest bar 2026-12-08 != today 2026-12-09 (holiday / no session). Skipping.
+
+1 Failed download:
+['AVGO']: OperationalError('database is locked')
+Downloaded 501/503
+2026-12-09: up 22, above 152
