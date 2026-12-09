@@ -1,0 +1,1 @@
+{"asof": "2026-12-09", "generated": "2026-12-09 21:13 UTC", "intraday": false, "scanned": 501, "universe": 503, "stale": 0, "source": "Wikipedia", "params": {"ema_fast": 30, "ema_slow": 50, "rsi_len": 35, "rsi_sig": 10, "approach": 0.0}, "results": []}
