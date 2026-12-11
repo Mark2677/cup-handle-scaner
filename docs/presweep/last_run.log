@@ -3,7 +3,6 @@ Nasdaq-100: 101 tickers (Nasdaq.com)
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: Nasdaq.com)
 
 1 Failed download:
-['MMM']: OperationalError('database is locked')
+['APH']: OperationalError('database is locked')
 Downloaded 516/518
-Fundamentals: 17 cached, fetching 52
-2026-12-10: funnel {'price': 509, 'volume': 441, 'setup': 69, 'mcap': 69}; AB 0, A 47, B 22
+Latest bar 2026-12-10 != today 2026-12-11 (holiday / no session). Skipping.
