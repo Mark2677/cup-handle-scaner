@@ -2,4 +2,4 @@ Universe: 503 tickers (Wikipedia)
 Nasdaq-100: 101 tickers (Nasdaq.com)
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: Nasdaq.com)
 Downloaded 517/518
-2026-12-11: bull 23, bear 0, bull_conf 0, bear_conf 1
+Latest bar 2026-12-11 != today 2026-12-12 (holiday / no session). Skipping.
