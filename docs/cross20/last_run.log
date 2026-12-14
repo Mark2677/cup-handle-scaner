@@ -1,3 +1,6 @@
 Universe: 503 tickers (Wikipedia)
-Downloaded 502/503
-Latest bar 2026-12-11 != today 2026-12-12 (holiday / no session). Skipping.
+
+1 Failed download:
+['CDNS']: OperationalError('database is locked')
+Downloaded 501/503
+2026-12-14: up 5, above 132
