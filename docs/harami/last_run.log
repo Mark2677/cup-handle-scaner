@@ -1,5 +1,7 @@
 Universe: 503 tickers (Wikipedia)
 Nasdaq-100: 101 tickers (Nasdaq.com)
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: Nasdaq.com)
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
 Downloaded 517/518
+Session still open: using the close of 2026-12-14
 2026-12-14: bull 13, bear 0, bull_conf 0, bear_conf 0
