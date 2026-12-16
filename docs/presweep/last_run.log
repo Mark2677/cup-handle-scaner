@@ -2,5 +2,4 @@ Universe: 503 tickers (Wikipedia)
 Nasdaq-100: 101 tickers (Nasdaq.com)
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: Nasdaq.com)
 Downloaded 517/518
-Fundamentals: 35 cached, fetching 34
-2026-12-15: funnel {'price': 511, 'volume': 444, 'setup': 69, 'mcap': 69}; AB 0, A 50, B 19
+Latest bar 2026-12-15 != today 2026-12-16 (holiday / no session). Skipping.
