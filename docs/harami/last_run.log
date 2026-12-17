@@ -1,7 +1,7 @@
 Universe: 503 tickers (Wikipedia)
-Nasdaq-100: source failed ('NoneType' object is not iterable)
+Nasdaq-100: source failed (HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30))
 Nasdaq-100: source failed (`Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.)
 Nasdaq-100: using bundled list
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: fallback)
 Downloaded 515/518
-Latest bar 2026-12-15 != today 2026-12-16 (holiday / no session). Skipping.
+2026-12-17: bull 0, bear 1, bull_conf 3, bear_conf 0
