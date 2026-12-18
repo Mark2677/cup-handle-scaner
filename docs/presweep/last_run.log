@@ -3,9 +3,6 @@ Nasdaq-100: source failed (HTTPSConnectionPool(host='api.nasdaq.com', port=443):
 Nasdaq-100: source failed (`Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.)
 Nasdaq-100: using bundled list
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: fallback)
-
-1 Failed download:
-['CBOE']: OperationalError('database is locked')
-Downloaded 514/518
-Fundamentals: 4 cached, fetching 8
-2026-12-17: funnel {'price': 509, 'volume': 443, 'setup': 12, 'mcap': 12}; AB 0, A 2, B 10
+Downloaded 515/518
+Fundamentals: 12 cached, fetching 0
+2026-12-17: funnel {'price': 510, 'volume': 444, 'setup': 12, 'mcap': 12}; AB 0, A 2, B 10
