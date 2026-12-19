@@ -1,3 +1,6 @@
 Universe: 503 tickers (Wikipedia)
-Downloaded 502/503
-2026-12-18: up 2, above 102
+
+1 Failed download:
+['APA']: OperationalError('database is locked')
+Downloaded 501/503
+2026-12-18: up 2, above 101
