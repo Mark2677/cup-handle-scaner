@@ -4,4 +4,4 @@ Nasdaq-100: source failed (`Import html5lib` failed.  Use pip, conda, or your pr
 Nasdaq-100: using bundled list
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: fallback)
 Downloaded 515/518
-2026-12-18: bull 3, bear 2, bull_conf 0, bear_conf 0
+2026-12-21: bull 1, bear 4, bull_conf 0, bear_conf 0
