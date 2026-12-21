@@ -5,5 +5,8 @@ Nasdaq-100: using bundled list
 Dow 30: source failed (`Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.)
 Dow 30: using bundled list
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: fallback · Dow 30: fallback)
-Downloaded 515/518
-2026-12-18: 69 stocks in a channel; at an edge today: {'up_low': 0, 'up_high': 1, 'down_low': 1, 'down_high': 11}
+
+1 Failed download:
+['AMCR']: OperationalError('database is locked')
+Downloaded 514/518
+2026-12-21: 78 stocks in a channel; at an edge today: {'up_low': 2, 'up_high': 1, 'down_low': 0, 'down_high': 13}
