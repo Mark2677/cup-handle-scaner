@@ -4,5 +4,5 @@ Nasdaq-100: source failed (`Import html5lib` failed.  Use pip, conda, or your pr
 Nasdaq-100: using bundled list
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: fallback)
 Downloaded 515/518
-Fundamentals: 5 cached, fetching 14
+Fundamentals: 19 cached, fetching 0
 2026-12-21: funnel {'price': 511, 'volume': 448, 'setup': 19, 'mcap': 19}; AB 0, A 4, B 15
