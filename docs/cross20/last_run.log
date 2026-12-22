@@ -1,3 +1,10 @@
 Universe: 503 tickers (Wikipedia)
-Downloaded 502/503
+
+1 Failed download:
+['MMM']: OperationalError('database is locked')
+$MRK: possibly delisted; no price data found  (period=14mo)
+
+1 Failed download:
+['MRK']: possibly delisted; no price data found  (period=14mo)
+Downloaded 500/503
 2026-12-21: up 0, above 82
