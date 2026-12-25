@@ -1,3 +1,6 @@
 Universe: 503 tickers (Wikipedia)
-Downloaded 502/503
-Latest bar 2026-12-23 != today 2026-12-24 (holiday / no session). Skipping.
+
+1 Failed download:
+['AOS']: OperationalError('database is locked')
+Downloaded 501/503
+Latest bar 2026-12-24 != today 2026-12-25 (holiday / no session). Skipping.
