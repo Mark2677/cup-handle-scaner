@@ -62,7 +62,7 @@ a{color:var(--blu)}
 </head>
 <body>
 <header>
-  <h1>💜 RSI(35) חוצה את ה‑EMA(10) שלו — יום החצייה · S&amp;P 500 · נאסד"ק 100</h1>
+  <h1>💜 RSI(35) חוצה את ה‑EMA(10) שלו — יום החצייה · S&amp;P 500</h1>
   <div class="sub" id="sub"></div>
   <div class="xnav"><a href="https://mark2677.github.io/marsi-scaner/">🎯 מארסי</a><a href="../trend/">📈 חציית EMA30/50</a><a href="../cross20/">✂️ EMA20/SMA20 + RSI10</a><a href="../channel/">📐 תעלות מחיר</a><a href="../trendline/">📏 שבירת קווי מגמה</a><a href="../rsicross/">💜 RSI35 × EMA10</a><a href="../monthly/">📅 חודשי EMA5/8</a><a href="../harami/">🕯️ הרמי יומי</a></div>
   <div class="kpis" id="kpis"></div>
@@ -94,7 +94,7 @@ function chart(r){
 function card(r){
   return `<div class="card"><div class="top"><div><div class="sym">${r.sym}</div><div class="nm">${r.name} · ${r.sector}</div></div>
    <div style="text-align:left"><span class="badge b-${r.kind}">${KIND[r.kind]}</span><div class="num" style="margin-top:6px">$${f(r.close)} ${sg(r.chg)}</div></div></div>
-   <div class="tags" style="margin:8px 0 0"><span class="tag">RSI35 היה בצד השני <span class="num">${r.prior_days}</span> ימים</span>${r.idx.map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+   <div class="tags" style="margin:8px 0 0"><span class="tag">RSI35 היה בצד השני <span class="num">${r.prior_days}</span> ימים</span></div>
    ${chart(r)}
    <div class="st" style="margin-top:8px">
     <div><span>RSI(35) / EMA10</span><b class="num">${f(r.rsi35)} / ${f(r.rsi35_sig)}</b></div>
@@ -142,7 +142,7 @@ function hist(){
 function method(){
   const p=D.params;
   return `<div class="prose"><h3>מה הסורק בודק</h3>
-  <p>בכל יום מסחר בשעה 23:10 שעון ישראל נסרקות כל המניות של S&P 500 ונאסד"ק 100 על נרות יומיים. מוצגות רק מניות שהחצייה קרתה <b>היום</b>.</p>
+  <p>בכל יום מסחר בשעה 23:10 שעון ישראל נסרקות כל מניות ה‑S&P 500 על נרות יומיים. מוצגות רק מניות שהחצייה קרתה <b>היום</b>.</p>
   <ul><li><b>חצייה מעלה ▲:</b> בסגירה של היום RSI(${p.rsi_len}) מעל ה‑EMA(${p.rsi_sig}) שלו, ובסגירה של אתמול הוא היה מתחתיו או שווה לו.</li>
   <li><b>חצייה מטה ▼:</b> בדיוק ההפך.</li>
   <li><b>סינון:</b> ממוצע מחזור 50 יום מעל ${f(D.min_vol/1e6,0)}M מניות, ושווי שוק מעל $${f(D.min_mcap/1e9,0)}B (מ‑Yahoo, מתעדכן פעם בשבוע). היום: ${D.funnel.crosses} חציות ← ${D.funnel.low_vol} נפסלו במחזור ← ${D.funnel.small} נפסלו בשווי שוק ← ${D.funnel.kept} נשארו.</li>

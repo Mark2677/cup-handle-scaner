@@ -1,4 +1,4 @@
-name: Daily RSI35 / EMA10 cross scan (S&P 500 + Nasdaq-100)
+name: Daily RSI35 / EMA10 cross scan (S&P 500)
 
 on:
   schedule:

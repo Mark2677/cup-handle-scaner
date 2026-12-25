@@ -1,5 +1,5 @@
 """
-Daily scanner (S&P 500 + Nasdaq-100): RSI(35) crosses its EMA(10) signal line — the cross day only.
+Daily scanner (S&P 500 only): RSI(35) crosses its EMA(10) signal line — the cross day only.
 Runs in GitHub Actions at 23:10 Israel time on US trading days.
 Writes docs/rsicross/index.html (Hebrew dashboard) and docs/rsicross/data/<date>.json.
 
@@ -17,8 +17,8 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 from ema_cross import download
-from presweep import fetch_fund, get_universe, load_fund
-from scanner import SECTOR_HE, rsi
+from presweep import fetch_fund, load_fund
+from scanner import SECTOR_HE, get_universe, rsi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "docs", "rsicross")
@@ -91,7 +91,7 @@ def run():
         rnd = lambda a: [round(float(x), 2) for x in a]  # noqa: E731
         e20s = c.ewm(span=20, adjust=False).mean()
         results.append(dict(
-            sym=row["sym"], yf=row["yf"], name=row["name"], kind=kind, idx=row["idx"], vol50=int(vol_avg),
+            sym=row["sym"], yf=row["yf"], name=row["name"], kind=kind, idx=["S&P 500"], vol50=int(vol_avg),
             sector=SECTOR_HE.get(row["sector"], row["sector"]) or "—",
             ema_cross=bool(ema_cross), rsi_state=rsi_state,
             close=round(close, 2), chg=round((close / float(c.iloc[-2]) - 1) * 100, 2),
