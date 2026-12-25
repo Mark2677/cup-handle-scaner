@@ -1,0 +1,8 @@
+Universe: 503 tickers (Wikipedia)
+Nasdaq-100: source failed (HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30))
+Nasdaq-100: source failed (`Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package.)
+Nasdaq-100: using bundled list
+Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: fallback)
+Downloaded 515/518
+Fundamentals: 1 cached, fetching 53
+2026-12-24: RSI35/EMA10 47 cross up, 5 cross down
