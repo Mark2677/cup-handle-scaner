@@ -1,3 +1,6 @@
 Universe: 503 tickers (Wikipedia)
+
+1 Failed download:
+['APO']: OperationalError('database is locked')
 Downloaded 502/503
-Latest bar 2026-12-24 != today 2026-12-25 (holiday / no session). Skipping.
+2026-12-28: up 20, above 87
