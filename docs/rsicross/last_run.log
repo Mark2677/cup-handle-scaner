@@ -1,4 +1,7 @@
 Universe: 503 tickers (Wikipedia)
-Downloaded 503/503
-Fundamentals: 34 cached, fetching 2
-2026-12-28: RSI35/EMA10 16 cross up, 19 cross down
+
+1 Failed download:
+['T']: OperationalError('database is locked')
+Downloaded 502/503
+Fundamentals: 19 cached, fetching 30
+2026-12-29: RSI35/EMA10 11 cross up, 35 cross down
