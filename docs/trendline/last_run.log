@@ -6,4 +6,4 @@ Dow 30: source failed (`Import html5lib` failed.  Use pip, conda, or your prefer
 Dow 30: using bundled list
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: fallback · Dow 30: fallback)
 Downloaded 516/518
-Latest bar 2026-12-28 != today 2026-12-29 (holiday / no session). Skipping.
+2026-12-30: lines {'res': 277, 'sup': 315}; break_up 3, break_down 13, near_up 21, near_down 15
