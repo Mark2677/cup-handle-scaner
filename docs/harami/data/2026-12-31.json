@@ -1,0 +1,1 @@
+{"asof": "2026-12-31", "generated": "2026-12-31 21:14 UTC", "intraday": false, "scanned": 513, "universe": 518, "stale": 3, "source": "S&P 500: Wikipedia · Nasdaq-100: fallback", "params": {"mother_atr": 1.0, "trend_ema": 20, "trend_bars": 5, "doji": 0.1, "rsi_lo": 35, "rsi_hi": 65}, "results": []}
