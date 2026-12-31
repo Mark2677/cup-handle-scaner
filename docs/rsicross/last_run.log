@@ -1,4 +1,3 @@
 Universe: 503 tickers (Wikipedia)
 Downloaded 503/503
-Fundamentals: 39 cached, fetching 129
-2026-12-30: RSI35/EMA10 3 cross up, 160 cross down
+Latest bar 2026-12-29 != today 2026-12-30 (holiday / no session). Skipping.
