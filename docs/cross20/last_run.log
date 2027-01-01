@@ -1,3 +1,6 @@
 Universe: 503 tickers (Wikipedia)
-Downloaded 503/503
-2026-12-31: up 19, above 194
+
+1 Failed download:
+['CVX']: OperationalError('database is locked')
+Downloaded 502/503
+Latest bar 2026-12-30 != today 2026-12-31 (holiday / no session). Skipping.
