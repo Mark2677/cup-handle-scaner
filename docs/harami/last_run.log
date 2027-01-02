@@ -4,4 +4,4 @@ Nasdaq-100: source failed (`Import html5lib` failed.  Use pip, conda, or your pr
 Nasdaq-100: using bundled list
 Universe: 518 unique tickers (S&P 500: Wikipedia · Nasdaq-100: fallback)
 Downloaded 516/518
-Latest bar 2026-12-30 != today 2026-12-31 (holiday / no session). Skipping.
+Latest bar 2026-12-31 != today 2027-01-01 (holiday / no session). Skipping.
